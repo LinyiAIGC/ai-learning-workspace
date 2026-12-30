@@ -1,4 +1,4 @@
-<!-- ai-learning-workspace:v0.1.0 -->
+<!-- ai-learning-workspace:v0.2.0 -->
 # 维护约定
 
 本文件由 [学习工作区操作约定](workspace.md) 按需引用，日常学习与保存笔记不需要读它。只读与当前任务对应的一节。
@@ -53,7 +53,7 @@
 ```
 
 - `index --write` 只替换标记区块；索引表含主题、入口、状态、掌握度、标签五列，按状态、再按标题排序。
-- `check` 检查根目录、主题入口、元数据（含 `status`、`mastery`、`next_review`）、登记路径、重复标题或别名和相对链接（包括主题入口指向 `repos/`、`builds/`、`assets/` 的链接）。
+- `check` 检查根目录、主题入口、元数据（含 `status`、`mastery`、`next_review`）、登记路径、重复标题或别名和相对链接（覆盖根文档、`.agents/*.md`、主题入口与 `roadmap.md`/`notes/`/`reviews/`，以及 `builds/<项目>/` 顶层 `CONTEXT.md`/`README.md` 的反向链接；不检查第三方 `repos/` 内部文档）。
 - `find` 匹配标题、别名、标签、目录名或登记路径和入口一级标题；多个关键词按空白拆分且全部命中才匹配，整句精确匹配优先。
 - `review [--as-of YYYY-MM-DD]` 列出处于 `review`（待复习）状态或 `next_review` 到期的非归档主题，并附带后续已排期的复习主题；纯只读。
 - `scan [<子目录>]` 列出根目录（或 `repos`、`builds`、`assets` 等子目录）中的条目及其文件数、体积、最近修改日期和标记（`git`、`project`、`agent`、`env`、`cache`、`abspath`）；绝对路径只在脚本内部比对，输出文件名不输出内容；`scan --write-allowlist` 把未登记的根目录条目追加到 `.agents/root-allowlist.txt`，不移动任何内容。

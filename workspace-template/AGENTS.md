@@ -1,4 +1,4 @@
-<!-- ai-learning-workspace:start v0.1.0 -->
+<!-- ai-learning-workspace:start v0.2.0 -->
 # AI 学习工作区约定
 
 本文件所在目录是 AI 学习工作区根目录。

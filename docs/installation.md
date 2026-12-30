@@ -2,7 +2,7 @@
 
 [返回首页](../README.md)
 
-当前版本：`v0.1.0`。本文保留完整 AI 安装协议、升级步骤、学习场景验收用例和脚本参考。
+当前版本：`v0.2.0`。本文保留完整 AI 安装协议、升级步骤、学习场景验收用例和脚本参考。
 
 安装不移动任何已有内容。要把已有学习目录里的杂乱资料按轻重分层归位，安装后由用户主动要求，按 [整理已有工作区](reorganize.md) 执行。
 
@@ -171,7 +171,7 @@ python .agents/tools/workspace_doctor.py --version
 
 命令示例统一写 `python`；按环境依次尝试 `python3`、`python`、`py -3`。
 
-- `check` 只读检查根目录、学习主题入口、元数据（`title`、`status`、`mastery`、`next_review`、`updated`、`aliases`、`tags`）、`.agents/adopted.txt` 中的登记路径、重复标题/别名、索引和相对链接（包括指向 `repos/`、`builds/`、`assets/` 的链接）。
+- `check` 只读检查根目录、学习主题入口、元数据（`title`、`status`、`mastery`、`next_review`、`updated`、`aliases`、`tags`）、`.agents/adopted.txt` 中的登记路径、重复标题/别名、索引和相对链接（覆盖根文档、`.agents/*.md`、主题入口与 `roadmap.md`/`notes/`/`reviews/`，以及 `builds/<项目>/` 顶层 `CONTEXT.md`/`README.md`；不检查第三方 `repos/` 内部文档）。
 - `index` 显示索引是否需要更新和生成内容；`--write` 只替换索引标记区块。索引表包含主题、入口、状态、掌握度、标签五列，按状态顺序、再按标题排序，不含更新日期。
 - `index --write` 只写入元数据有效的主题；写入后若仍有主题元数据错误，返回 `1`。
 - `find` 按标题、别名、标签、目录名（原地主题为登记路径）和入口一级标题做不区分大小写的包含匹配；多个关键词以空白分隔且全部命中才匹配，整句精确匹配优先。
@@ -181,7 +181,7 @@ python .agents/tools/workspace_doctor.py --version
 - `where` 按 `.agents/moves.tsv` 把旧路径（相对路径或工作区内的绝对路径）换算成现在的位置，可一次查询多个；有路径不存在时返回 `1`。
 - `move --plan` 读取每行 `原路径<TAB>新路径` 的计划并校验；默认只校验，加 `--apply` 才移动并写入 `.agents/moves.tsv`。`move --undo` 撤销最近一批移动。不允许把顶层 `topics`、`repos`、`builds`、`assets`、`archive` 整体移走，但允许把条目移入或移出这些存储区。
 - 会写文件的命令只有 `index --write`、`scan --write-allowlist`、`move --apply` 和 `move --undo`。
-- `--version` 输出当前脚本版本 `v0.1.0`。
+- `--version` 输出当前脚本版本 `v0.2.0`。
 - 脚本只使用 Python 3.9+ 标准库；从其他目录运行时可用 `--root <路径>` 指定学习工作区。
 
 退出码：`0` 成功且检查无错误；`1` 检查有错误、未写入时索引过期，或 `index --write` 后仍有主题元数据错误；`2` 参数、根目录或文件读写错误。警告不导致退出码 `1`。

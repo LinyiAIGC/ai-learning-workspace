@@ -2,7 +2,7 @@
 
 不自搓 Agent，不造封闭学习工作台——只做一套让 **Codex、Claude Code、Antigravity、DeepSeek Harness** 等任何原生 Agent 都能遵守的 **AI 学习目录协议与存储纪律层**。
 
-`v0.1.0` · [MIT](LICENSE) · 工具脚本使用 Python 3.9+ 标准库
+`v0.2.0` · [MIT](LICENSE) · 工具脚本使用 Python 3.9+ 标准库
 
 ## 为什么做它
 

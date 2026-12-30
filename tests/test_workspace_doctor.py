@@ -474,7 +474,48 @@ class WorkspaceDoctorTests(unittest.TestCase):
             init_workspace(root)
             result = run_doctor(root, "--version")
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-            self.assertIn("workspace_doctor v0.1.0", result.stdout)
+            self.assertIn("workspace_doctor v0.2.0", result.stdout)
+
+    def test_links_check_covers_topic_notes_reviews_roadmap_and_builds_backlinks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            init_workspace(root)
+            make_topic(root, "topics", "ml", "ML", entry_name="CONTEXT.md")
+            write_text(root / "topics" / "ml" / "roadmap.md", "[bad-roadmap](notes/missing.md)\n")
+            write_text(root / "topics" / "ml" / "notes" / "01.md", "[ok](../CONTEXT.md)\n[bad-note](02.md)\n")
+            write_text(root / "topics" / "ml" / "reviews" / "r1.md", "[bad-review](../notes/nope.md)\n")
+            write_text(
+                root / "builds" / "demo" / "README.md",
+                "[ok](../../topics/ml/CONTEXT.md)\n[bad-build](../../topics/gone/CONTEXT.md)\n",
+            )
+            # External repos/ READMEs must NOT be checked by workspace_doctor
+            write_text(root / "repos" / "upstream" / "README.md", "[external-broken](does-not-exist.md)\n")
+            # Scratch paths written in inline backticks must NOT trigger broken_link
+            write_text(
+                root / "topics" / "ml" / "CONTEXT.md",
+                (
+                    "---\n"
+                    "title: ML\n"
+                    "status: learning\n"
+                    "updated: 2026-12-30\n"
+                    "---\n\n"
+                    "# ML\n\n"
+                    "- 临时日志：`assets/scratch/deleted.log`\n"
+                ),
+            )
+            self.assertEqual(run_doctor(root, "index", "--write").returncode, 0)
+            result, data = run_json(root, "check")
+            self.assertEqual(result.returncode, 1)
+            broken_paths = {item["path"] for item in data["errors"] if item["code"] == "broken_link"}
+            self.assertEqual(
+                broken_paths,
+                {
+                    "topics/ml/roadmap.md",
+                    "topics/ml/notes/01.md",
+                    "topics/ml/reviews/r1.md",
+                    "builds/demo/README.md",
+                },
+            )
 
     def test_tiered_storage_buckets_allowed_linked_and_scanned(self):
         with tempfile.TemporaryDirectory() as temporary:

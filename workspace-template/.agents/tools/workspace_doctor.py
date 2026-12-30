@@ -22,7 +22,7 @@ from urllib.parse import unquote
 
 START_MARKER = "<!-- ai-learning-workspace:topic-index:start -->"
 END_MARKER = "<!-- ai-learning-workspace:topic-index:end -->"
-KIT_VERSION = "v0.1.0"
+KIT_VERSION = "v0.2.0"
 ADOPTED_FILE = "adopted.txt"
 ALLOWLIST_FILE = "root-allowlist.txt"
 MOVES_FILE = "moves.tsv"
@@ -689,6 +689,23 @@ def markdown_links(text: str) -> Iterable[str]:
         yield target.strip()
 
 
+def iter_markdown_files(root: Path, directory: Path) -> Iterable[Path]:
+    """安全遍历指定目录下的 Markdown 文件，不跟随符号链接并跳过依赖/缓存目录。"""
+    if not directory.is_dir() or directory.is_symlink() or not path_within_root(root, directory):
+        return
+    for current, directories, names in os.walk(directory, followlinks=False):
+        directories[:] = sorted(
+            name
+            for name in directories
+            if name.casefold() not in SCAN_SKIP_DIRS and not Path(current, name).is_symlink()
+        )
+        for name in sorted(names, key=str.casefold):
+            if name.casefold().endswith(".md"):
+                candidate = Path(current, name)
+                if safe_is_file(root, candidate):
+                    yield candidate
+
+
 def check_links(root: Path, topics: Sequence[Topic], errors: List[Dict[str, str]]) -> None:
     files: List[Path] = []
     for name in ("AGENTS.md", "README.md"):
@@ -708,6 +725,28 @@ def check_links(root: Path, topics: Sequence[Topic], errors: List[Dict[str, str]
     for topic in topics:
         if topic.entry is not None and safe_is_file(root, topic.entry):
             files.append(topic.entry)
+        if topic.section in ("topics", "archive"):
+            roadmap = topic.directory / "roadmap.md"
+            if safe_is_file(root, roadmap):
+                files.append(roadmap)
+            for subdir_name in ("notes", "reviews"):
+                files.extend(iter_markdown_files(root, topic.directory / subdir_name))
+
+    builds = root / "builds"
+    if builds.is_dir() and not builds.is_symlink() and path_within_root(root, builds):
+        try:
+            with os.scandir(builds) as iterator:
+                build_entries = sorted(iterator, key=lambda item: item.name.casefold())
+        except OSError:
+            build_entries = []
+        for entry in build_entries:
+            if entry.is_symlink() or not entry.is_dir(follow_symlinks=False):
+                continue
+            build_dir = Path(entry.path)
+            for doc_name in ("CONTEXT.md", "README.md"):
+                doc_path = build_dir / doc_name
+                if safe_is_file(root, doc_path):
+                    files.append(doc_path)
 
     checked = set()
     for path in files:

@@ -1,4 +1,4 @@
-<!-- ai-learning-workspace:v0.1.0 -->
+<!-- ai-learning-workspace:v0.2.0 -->
 # 学习工作区操作约定
 
 本文件由根目录 [AGENTS.md](../AGENTS.md) 引用，首次落盘或续学已有主题前读取。除标注为硬规则的内容外均为默认做法，具体学习主题或本地规则中有更明确要求时可覆盖。
@@ -24,9 +24,10 @@
    - 用 AI 搭建且需要装依赖（`pip`/`npm`/`cargo`）、带脚手架或可能独立演进的项目 → 放 `builds/<项目名>/`（或 `.agents/local.md` 指定的外部位置）。
    - 下载的不可变原始大文件（PDF、电子书、PPT、参考图片）→ 放 `assets/materials/`；临时中间物与可重建大文件（数据集、模型权重、checkpoint、抓包日志）→ 放 `assets/scratch/`（或项目内 `.cache/`，明确可随时清理）。
 5. **怎么保存与关联（物理分流、逻辑回链）**：
-   - 任何放到 `repos/`、`builds/`、`assets/` 或工作区外的文件/目录，**必须在所属 `topics/<主题>/CONTEXT.md` 的「关联源码、资料与项目」区块登记路径与用途**（工作区内用标准 Markdown 相对链接，工作区外写绝对路径）。
+   - 任何放到 `repos/`、`builds/`、`assets/` 或工作区外的文件/目录，**必须在所属 `topics/<主题>/CONTEXT.md` 的「关联源码、资料与项目」区块登记路径与用途**。
+   - **持久资源用 Markdown 链接、临时产物用反引号**：指向 `repos/`、`builds/`、`assets/materials/` 与主题内 `notes/`/`labs/`/`reviews/` 时使用标准 Markdown 相对链接 `[说明](相对路径)`，让 `check` 自动防断链；指向 `assets/scratch/` 或 `.cache/` 里的临时日志、缓存与可重建大文件（或工作区外路径）时使用行内反引号（如 `` `assets/scratch/run.log` ``），避免清理临时目录时误报断链。
    - 源码解读与论文笔记写入 `topics/<主题>/notes/` 时，标明来源路径并沉淀核心精华，确保日后删除 `repos/` 或 `assets/scratch/` 后笔记依然独立可读。
-   - `builds/<项目名>/` 若会被单独打开开发，在其说明文件顶部留一行反向链接指向所属主题 `CONTEXT.md`。
+   - `builds/<项目名>/` 若会被单独打开开发，在其说明文件顶部留一行反向链接指向所属主题 `CONTEXT.md`（`check` 会同步校验反向链接）。
 
 ## 确定学习主题
 
@@ -98,4 +99,4 @@ updated: 2026-12-30
 
 ## 结束前
 
-主题创建、移动、状态或掌握度变化后运行 `python .agents/tools/workspace_doctor.py index --write`，再运行 `check`（可一并校验主题入口到 `notes/`、`repos/`、`builds/`、`assets/` 的相对链接是否有效）。确认进度与下一步已更新、根目录没有本次遗留的普通文件，向用户提供真实交付位置并说明未完成的验证。检查报错时按维护约定处理。
+主题创建、移动、状态或掌握度变化后运行 `python .agents/tools/workspace_doctor.py index --write`，再运行 `check`（自动校验入口、`roadmap.md`、`notes/`、`reviews/` 及 `builds/` 顶层说明中的相对链接）。确认进度与下一步已更新、根目录没有本次遗留的普通文件，向用户提供真实交付位置并说明未完成的验证。检查报错时按维护约定处理。

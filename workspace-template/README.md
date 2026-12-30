@@ -2,7 +2,7 @@
 
 这里按“轻重分层、主题聚合”的方式管理 AI 辅助学习产生的笔记、路线图、外部源码仓库、AI 搭建项目与原始资料。换一个新聊天窗口或换一个 AI 客户端，也能通过主题入口接上上次的学习进度、卡点和下一步。
 
-本模板对应 AI Learning Workspace `v0.1.0`。
+本模板对应 AI Learning Workspace `v0.2.0`。
 
 AI 执行入口：[AGENTS.md](AGENTS.md)。落盘纪律与续学流程：[学习工作区操作约定](.agents/workspace.md)。整理与维护：[维护约定](.agents/maintenance.md)。整理前的旧对话：[旧对话接续](.agents/old-chats.md)。个人学习偏好：[本地规则](.agents/local.md)。
 
