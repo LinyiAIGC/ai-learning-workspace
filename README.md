@@ -1,3 +1,5 @@
+![AI Learning Workspace：不自搓 Agent，让每次学习有章可循。轻重分层、跨对话续学、零绑定协议。](docs/assets/cover.webp)
+
 # AI Learning Workspace
 
 不自搓 Agent，不造封闭学习工作台——只做一套让 **Codex、Claude Code、Antigravity、DeepSeek Harness** 等任何原生 Agent 都能遵守的 **AI 学习目录协议与存储纪律层**。
@@ -32,6 +34,8 @@
 
 ## 轻重分层 + 逻辑回链
 
+![轻重分层，逻辑回链：topics/ 轻资产主阵地通过标准 Markdown 相对链接关联 repos/ 源码池、builds/ AI 搭建项目与 assets/ 重资料中间物。](docs/assets/architecture.webp)
+
 | 区域 | 定位 | 放什么 | 与笔记的关系 |
 | --- | --- | --- | --- |
 | `topics/<主题>/` | **轻资产主阵地** | `CONTEXT.md` 总控台、按序连贯的 `notes/`、`reviews/`、无重依赖小脚本 `labs/` | 核心知识资产，永远纯文本轻量，适合 Obsidian 与 Git 同步 |
@@ -48,6 +52,8 @@
 - **大规模图谱检索（可选）**：当笔记过百篇或需要啃大型开源代码库时，可按需对 `topics/` 或 `repos/<仓库>` 叠加 [Graphify](https://github.com/safishamsi/graphify) 等图谱工具，互不冲突。
 
 ## 它怎样工作
+
+![一次学习，怎样落盘与续学：01 判门禁 → 02 找主题 → 03 分层存 → 04 查与复盘。](docs/assets/workflow.webp)
 
 根 `AGENTS.md` 保持简短，是唯一常驻上下文的内容；五问落盘决策与跨对话续学流程放在 `.agents/workspace.md`，首次落盘或续学前读取；整理、登记老目录、归档等不常用说明放在 `.agents/maintenance.md`，旧对话接续放在 `.agents/old-chats.md`，用到才读。你的学习节奏、讲解深度和外部大盘路径写在 `.agents/local.md`，升级时保留。
 
